@@ -84,7 +84,7 @@
    :rows (("wire" "wire format byte-identical to C (golden transcript)")
           ("golden-regen" "the golden transcript is rebuilt from C on every run")
           ("standard" "wire standard (STANDARD.md) kept in sync with upstream")
-          ("c-latest" "verified against the latest C release (1.4.5)"))
+          ("c-latest" "verified against the latest C release"))
    :columns (("done" "done"))
    :cells (("wire" "done" "compat/wire")
            ("golden-regen" "done" "compat/golden-regen")
@@ -93,8 +93,7 @@
   (:id "compat/wire" :type :task :title "wire format byte-identical to C (golden transcript)" :state :done :evidence ("wire_compat_test.go: TestWireCompatibility" "commit 69261a7 Lock in wire compatibility with the C library") :tested-revision "23e05fb5e411777a034bf695e081dc5eb001a60e")
   (:id "compat/golden-regen" :type :task :title "the golden transcript is rebuilt from C on every run" :state :done :evidence (".github/workflows/ci.yml: wire-compatibility job") :tested-revision "23e05fb5e411777a034bf695e081dc5eb001a60e")
   (:id "compat/standard" :type :task :title "wire standard (STANDARD.md) kept in sync with upstream" :state :done :evidence (".github/workflows/ci.yml: spec-sync job (STANDARD.md matches upstream)" "commit e0dd5cf Vendor STANDARD.md from mas-bandwidth/reliable, with a drift check (#3)") :tested-revision "23e05fb5e411777a034bf695e081dc5eb001a60e")
-  (:id "compat/c-latest" :type :task :title "verified against the latest C release (1.4.5)" :state :todo
-   :note "interop/regenerate.sh pins C reliable 1.4.4 (d4b6fe0); C released 1.4.5 on 2026-09-14 (reassembled packets never carry stale heap bytes; endpoint names cannot be over-read). Bump the pin, regenerate, and port what 1.4.5 implies.")
+  (:id "compat/c-latest" :type :task :title "verified against the latest C release" :state :done :evidence ("interop/regenerate.sh pins C reliable 1.4.7 (3955f34)" "wire_compat_test.go: TestWireCompatibility"))
   (:id "quality" :type :roadmap :title "Quality"
    :rows (("platforms" "Linux, macOS and Windows, Go 1.22 and stable")
           ("race" "race detector on every change")

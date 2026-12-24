@@ -75,8 +75,8 @@ Wire compatibility with the C reference library, mas-bandwidth/reliable, which i
 | wire format byte-identical to C (golden transcript) | ✅ |
 | the golden transcript is rebuilt from C on every run | ✅ |
 | wire standard (STANDARD.md) kept in sync with upstream | ✅ |
-| verified against the latest C release (1.4.5) | ❌ |
-| complete | 75% |
+| verified against the latest C release | ✅ |
+| complete | 100% |
 
 [Source data](docs/roadmap.sexp)
 

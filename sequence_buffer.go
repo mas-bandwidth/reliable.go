@@ -97,13 +97,6 @@ func (b *sequenceBuffer[T]) insert(sequence uint16) *T {
 	return &b.entries[index]
 }
 
-func (b *sequenceBuffer[T]) advance(sequence uint16) {
-	if sequenceGreaterThan(sequence+1, b.sequence) {
-		b.removeEntries(int(b.sequence), int(sequence), nil)
-		b.sequence = sequence + 1
-	}
-}
-
 func (b *sequenceBuffer[T]) insertWithCleanup(sequence uint16, cleanup func(*T)) *T {
 	if sequenceGreaterThan(sequence+1, b.sequence) {
 		b.removeEntries(int(b.sequence), int(sequence), cleanup)

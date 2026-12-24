@@ -8,12 +8,12 @@
 
 set -euo pipefail
 
-# Bumped 2026-11-09 from d4b6fe0 (1.4.4) to the C 1.4.5 release, per the rule in
+# Bumped 2026-12-24 from e4e7092 (1.4.5) to the C 1.4.7 release, per the rule in
 # CLAUDE.md: when C cuts a release, bump the pin and regenerate. This changes what
 # a green TestWireCompatibility MEANS, not what it checks: the check now proves
 # compatibility with the current C release rather than with one release behind.
 # A pin has no staleness signal of its own.
-RELIABLE_C_COMMIT=e4e70927d1656ffcd822309fc2aa7af004c58f6a # reliable v1.4.5 tag
+RELIABLE_C_COMMIT=3955f34ca8ea2c54b84b6dc1723ee829c9b27d16 # reliable v1.4.7 tag
 
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${1:-$here/../testdata/c_transcript.txt.gz}"
